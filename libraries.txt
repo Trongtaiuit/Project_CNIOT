@@ -1,0 +1,5 @@
+# Wokwi Library Manager
+PubSubClient
+ArduinoJson
+LiquidCrystal I2C
+Keypad
