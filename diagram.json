@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "author": "Giam sat cua ra vao",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "usA", "top": -190, "left": -260, "attrs": { "distance": "400" } },
+    { "type": "wokwi-hc-sr04", "id": "usB", "top": -190, "left": 10, "attrs": { "distance": "400" } },
+    { "type": "wokwi-pushbutton", "id": "btnA", "top": 230, "left": -250, "attrs": { "color": "green", "key": "1", "label": "A ngoai (phim 1)" } },
+    { "type": "wokwi-pushbutton", "id": "btnB", "top": 230, "left": -120, "attrs": { "color": "blue", "key": "2", "label": "B trong (phim 2)" } },
+    { "type": "wokwi-buzzer", "id": "bz", "top": -110, "left": 250, "attrs": { "volume": "0.3" } },
+    { "type": "wokwi-led", "id": "ledR", "top": 30, "left": 260, "attrs": { "color": "red", "label": "Bao dong" } },
+    { "type": "wokwi-led", "id": "ledG", "top": 30, "left": 320, "attrs": { "color": "limegreen", "label": "Co nguoi" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 120, "left": 240, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 120, "left": 300, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-lcd2004", "id": "lcd", "top": -180, "left": 380, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-membrane-keypad", "id": "kp", "top": 60, "left": 420, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "usA:VCC", "esp:5V", "red", [] ],
+    [ "usA:GND", "esp:GND.1", "black", [] ],
+    [ "usA:TRIG", "esp:5", "orange", [] ],
+    [ "usA:ECHO", "esp:18", "yellow", [] ],
+    [ "usB:VCC", "esp:5V", "red", [] ],
+    [ "usB:GND", "esp:GND.1", "black", [] ],
+    [ "usB:TRIG", "esp:17", "orange", [] ],
+    [ "usB:ECHO", "esp:16", "yellow", [] ],
+
+    [ "btnA:1.l", "esp:19", "green", [] ],
+    [ "btnA:2.l", "esp:GND.2", "black", [] ],
+    [ "btnB:1.l", "esp:23", "blue", [] ],
+    [ "btnB:2.l", "esp:GND.2", "black", [] ],
+
+    [ "bz:2", "esp:4", "purple", [] ],
+    [ "bz:1", "esp:GND.3", "black", [] ],
+    [ "ledR:A", "esp:2", "red", [] ],
+    [ "ledR:C", "r1:1", "black", [] ],
+    [ "r1:2", "esp:GND.3", "black", [] ],
+    [ "ledG:A", "esp:12", "green", [] ],
+    [ "ledG:C", "r2:1", "black", [] ],
+    [ "r2:2", "esp:GND.3", "black", [] ],
+
+    [ "lcd:GND", "esp:GND.2", "black", [] ],
+    [ "lcd:VCC", "esp:5V", "red", [] ],
+    [ "lcd:SDA", "esp:21", "blue", [] ],
+    [ "lcd:SCL", "esp:22", "gold", [] ],
+
+    [ "kp:R1", "esp:13", "gray", [] ],
+    [ "kp:R2", "esp:14", "gray", [] ],
+    [ "kp:R3", "esp:27", "gray", [] ],
+    [ "kp:R4", "esp:26", "gray", [] ],
+    [ "kp:C1", "esp:25", "white", [] ],
+    [ "kp:C2", "esp:33", "white", [] ],
+    [ "kp:C3", "esp:32", "white", [] ],
+    [ "kp:C4", "esp:15", "white", [] ]
+  ],
+  "dependencies": {}
+}
